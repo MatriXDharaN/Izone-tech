@@ -1,0 +1,57 @@
+.about-sec {
+  color: #505050;
+}
+
+.about-container {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-head {
+  font-size: 2.5rem;
+  margin-top: 3rem;
+}
+
+.about-txt {
+  margin-top: 2rem;
+  max-width: 900px;
+  font-size: 1.8rem;
+  line-height: 1.5;
+}
+
+.about-txt span {
+  color: #2ecc71;
+  display: inline-block;
+}
+
+.highlight {
+  white-space: nowrap;
+}
+
+/* Final stacked layout */
+.highlight-stack {
+  margin-top: 6rem;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  pointer-events: none;
+  font-size: 2rem;
+  color: #2ecc71;
+}
+
+.highlight {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+
+.about-scroll-space {
+  height: 400vh; /* 👈 THIS controls how slow the animation feels */
+}

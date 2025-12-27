@@ -1,0 +1,40 @@
+.scrollslide {
+    display: inline-block;
+}
+
+
+.scrollslide > span{
+    margin-right: 2.5rem;
+    font-size: 7rem;
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px #000;
+    opacity: .3;
+    vertical-align: middle;
+}
+
+.scrolls {
+    position: absolute;
+    bottom: -2rem;
+    overflow: hidden;
+}
+
+.scrollslide > span:nth-child(even) {
+    font-size: 2rem;
+    -webkit-text-stroke: .1px #000;
+}
+
+@media (max-width: 768px) {
+    .scrollslide > span{
+        font-size: 7rem;
+    }
+
+    .scrolls {
+        bottom: 3%;
+    }
+
+    .scrollslide > span:nth-child(even) {
+        font-size: 1.4rem;
+        -webkit-text-stroke: .1px #ffffff;
+    }
+}

@@ -1,0 +1,295 @@
+.nav {
+  position: fixed;
+  padding: .6rem 3rem;
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  left: 50%;
+  backdrop-filter: blur(2.3px);
+  transform: translateX(-50%);
+  border: 1px solid #c8c8c8;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+  font-size: 1.1rem;
+  text-wrap: nowrap;
+  z-index: 10;
+  top: 2rem;
+  width: 90%;
+  border-radius: 100px;
+  height: 3.8rem;
+  clip-path: inset(0 0 0 0); /* IMPORTANT */
+  overflow: hidden;
+}
+
+
+.nav-links li .active-link {
+  background: #72A62A;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.active-link {
+  background: #72A62A;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.ham-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 65%;
+  gap: 9rem;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+}
+
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links li > * {
+  white-space: nowrap;
+  text-decoration: none;
+  color: #505050;
+  font-weight: 500;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-btn > * {
+  cursor: pointer;
+}
+
+.izone-logo {
+  height: 60px;
+  width: auto;
+}
+
+.signin-btn {
+  text-decoration: none;
+}
+
+.signup-btn, .page-buttons > * {
+  padding: 0.5rem 1.3rem;
+  border-radius: 58px;
+  background: linear-gradient(to right, #fb6032, #a038e4);
+  border: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamburger svg {
+  height: 2.5em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line {
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+/* When the menu is open, rotate the SVG */
+.hamburger svg.open {
+  transform: rotate(-45deg);
+}
+
+/* When the menu is open, change the line animation */
+.line-top-bottom.open {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+
+.coins {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.coins img{
+  height: 18px;
+  width: 18px;
+}
+
+.username {
+  background: linear-gradient(to right, #fb6032, #a038e4 70%);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.username-wrapper {
+  position: relative;
+  user-select: none;
+}
+
+/* Show progress bar when hovering over username-wrapper or hover-progress */
+.username-wrapper:hover .hover-progress,
+.hover-progress:hover {
+  display: block;
+}
+
+.hover-progress {
+  display: none;
+  position: absolute;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: default;
+}
+
+.progress-wrapper {
+  margin-top: 1.3rem;
+  background-color: #353439;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem .7rem;
+}
+
+
+.progress-bar {
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  width: 100%;
+  height: 10px;
+  margin-top: 5px;
+}
+
+.progress-fill {
+  background-color: #4caf50;
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease-in-out;
+}
+
+.logout-btn {
+  cursor: pointer;
+  color: red;
+  margin: 1rem auto 0 auto;
+}
+
+
+
+
+
+/* Hide the nav links on mobile by default */
+@media (max-width: 768px) {
+  .nav {
+    width: 100vw;
+    top: 0;
+    border-radius: 0;
+    padding: 0.5rem 1.2rem;
+    left: 0;
+    transform: translateX(0);
+  }
+
+  .ham-menu {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: -2px;
+    background-color: #353439;
+    height: 100vh;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: -1;
+  }
+
+  .nav-links {
+    flex-direction: column;
+  }
+
+  /* Hide the nav links and buttons on small screens */
+  .ham-menu {
+    display: none;
+  }
+
+
+  /* Display the hamburger icon on mobile */
+  .hamburger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Show the menu when hamburger is clicked */
+  .ham-menu.open {
+    display: flex;
+    transform: translateY(0%);
+    width: 100vw;
+  }
+
+  .nav-links li > * {
+    font-size: 1.5rem;
+  }
+
+  .nav-btn {
+    margin-top: 1rem;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .nav-btn > * {
+    margin: .2rem 0;
+  }
+
+  .signin-btn {
+    font-size: 1.5rem;
+  }
+}
+
+.nav.scrolled {
+  top: 0;
+  height: 5rem;
+  width: 100%;
+  border-radius: 0;
+}
